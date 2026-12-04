@@ -346,7 +346,7 @@ We also want to be able to input $\vx$ values which are not from $\vxh$, and wou
   We can interpret this as our mystical function is $99\%$ sure that the input results in a value of apple.
 \end{example}
 How do we find such a function $\vy$?
-\newpage
+
 \section{Gradient Descent}
 \subsection{A Brief Dip into Calculus}
 
@@ -669,7 +669,7 @@ We can extend this similarly when $f$ itself is a function with many outputs, ge
 \end{theorem}
 
 Up until this point, this has felt quite unrelated to our goal. Except, we can relate it directly back to our goal and setup in Section \ref{sec:the-setup-to-the-problem} neatly.
-\newpage
+
 \section{Revisiting the Goal; Outlining the Idea and Setup} \label{sec:goal-revisited}
 
 As a reminder, the setup to our problem is as follows, using the notation in the previous sections.
@@ -1190,7 +1190,7 @@ A limitation which needs to again be addressed is with our choice of error funct
 This function by definition only computes the error for one $\vyh$. Our setup in Section \ref{sec:goal-revisited} requires a collection of such $\vyh_{(i)}$. 
 One approach is to calculate one step of gradient descent for each pair $(\vxh_{(i)}, \vyh_{(i)})$ respectively, and take the average of the new $\vx$ as the ``actual'' step.
 We will take another approach by incorporating the entire training dataset into our neural network algorithm via tensors.
-\newpage
+
 \section{Tensors} \label{sec:tensors}
 
 We would like to deal with many samples of training data $\vxh$ simultaneously. 
@@ -1324,7 +1324,7 @@ Note that if $\alpha$ is a constant, and $T$, $S$ are two tensors of the same ty
 by $\alpha$, and $T + S$ to be respective component-wise addition, resulting in another tensor of the same type. This is in the same spirit with how 
 we defined the same notions for matrices and vectors in previous sections.
 
-\begin{theorem}
+\begin{theorem} \label{th:grad-descent-tensor}
   Gradient Descent of a Tensor Function with Momentum and Wind (Noise)
   
   Let $T$ be an $(r,s)$ tensor and let $E = E(T)$ be a non-negative $(0,0)$ tensor which is a function of $T$ in a sufficiently smooth way.
@@ -1344,7 +1344,7 @@ we defined the same notions for matrices and vectors in previous sections.
 The simplest way to prove the above result is by reshaping each tensor into long vectors, where it becomes equivalent to Theorem \ref{th:gradient-descent-nd-mom-wind}. 
 The rest of the work is then carefully writing that reshaping map and chasing tensor types. 
 In this way, it is also clear that the result recreates Theorem \ref{th:gradient-descent-nd-mom-wind} when $T$ is a (column) vector.
-\newpage
+
 \section{Neural Networks with Hidden Layers via Tensor Calculus}
 
 Now that we have a sufficient framework for tensors developed in Section \ref{sec:tensors}, we can tackle the question of 
@@ -1439,10 +1439,10 @@ leading up to the main result Theorem \ref{th:nn-L-layer}.
   \]
 
 
-  These can be fed into the gradient descent algorithm Theorem \ref{th:gradient-descent-nd-mom-wind}.
+  These can be fed into the gradient descent algorithm Theorem \ref{th:grad-descent-tensor}.
 \end{theorem}
 
-Now, all that is left is to calculate the relevant tensor Jacobians\footnote{This section will be done in less detail due to the bulk of the work being very similar to that in previous sections, namely Section \ref{sec:goal-revisited} and Section \ref{sec:nn-hidden-layer}.} to consider the above as an algorithm.
+Now, all that is left is to calculate the relevant tensor Jacobians to consider the above as an algorithm.
 
 \begin{proposition} \label{prop:nn-tensor-DZ}
   Let $Z$, $W$, $A$, $B$, $\vb$ be as in the setup above, i.e.
@@ -1565,7 +1565,7 @@ We now continue with our favourite $E$, the average mean squared error.
 
 And finally, we can plug in the results from Proposition \ref{prop:nn-tensor-DZ}, Proposition \ref{prop:nn-tensor-DE}, and Corollary \ref{prop:nn-tensor-DS}\footnote{The latter two are only in the case of using the sigmoid activation function and the average mean square error for our error function.} 
 into the gradient descent formula for a neural network with $L$ layers using tensor calculus Theorem \ref{th:tensor-nn-L-layer} to compute the algorithm.
-\newpage
+
 \section{Implementation}
 The implementation can be found at \url{https://github.com/Jaffulee/deep_neural_network}
 
